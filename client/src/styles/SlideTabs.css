@@ -1,0 +1,57 @@
+.slide-tabs-container {
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  width: fit-content;
+  border-radius: var(--radius-full);
+  padding: 6px;
+  list-style: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.slide-tab {
+  position: relative;
+  z-index: 10;
+  display: block;
+  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.slide-tab:hover {
+  color: var(--text-primary);
+}
+
+.slide-tab.active {
+  color: var(--bg-primary); /* Inverts text color precisely to contrast with cursor */
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .slide-tab {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+.slide-cursor {
+  position: absolute;
+  z-index: 0;
+  height: 30px;
+  border-radius: var(--radius-full);
+  background: var(--text-primary); /* Adapts to light/dark mode for the difference mask */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width: 768px) {
+  .slide-cursor {
+    height: 38px;
+  }
+}

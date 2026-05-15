@@ -1,0 +1,5 @@
+{
+  "MESSAGE": "STOP LOOKING HERE! The database has been successfully migrated to SQLite.",
+  "NEW_DATABASE_FILE": "server/db/glowfit.db",
+  "NOTE": "This glowfit.json file is completely obsolete and no longer used by the application! Do not expect it to update when you register users or upload images. Please use an SQLite browser to open glowfit.db if you want to inspect the 'users' and 'uploads' tables."
+}

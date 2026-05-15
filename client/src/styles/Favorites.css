@@ -1,0 +1,156 @@
+/* ==================== FAVORITES ==================== */
+.favorites-page { min-height: 100vh; position: relative; z-index: 1; }
+
+/* Filter tabs */
+.fav-filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.fav-filter-btn {
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  text-transform: capitalize;
+}
+
+.fav-filter-btn:hover,
+.fav-filter-btn.active {
+  background: rgba(168, 85, 247, 0.12);
+  border-color: rgba(168, 85, 247, 0.4);
+  color: #a855f7;
+}
+
+/* Empty state */
+.favorites-empty {
+  text-align: center;
+  padding: 60px 40px;
+}
+
+.empty-heart {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.favorites-empty h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.favorites-empty p { color: var(--text-secondary); max-width: 380px; margin: 0 auto; }
+
+/* Favorites grid */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Fav card */
+.fav-card {
+  padding: 24px;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.4s ease both;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fav-card:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(168, 85, 247, 0.15);
+}
+
+.fav-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fav-emoji { font-size: 2rem; filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4)); }
+
+.fav-type-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fav-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.fav-detail {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.fav-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.fav-like-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(236, 72, 153, 0.08);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+  border-radius: 9999px;
+  color: rgba(236, 72, 153, 0.7);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.fav-like-btn:hover,
+.fav-like-btn.liked {
+  background: rgba(236, 72, 153, 0.15);
+  border-color: #ec4899;
+  color: #ec4899;
+  transform: scale(1.05);
+}
+
+.fav-remove-btn {
+  width: 34px;
+  height: 34px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(239, 68, 68, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fav-remove-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+@media (max-width: 1024px) { .favorites-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .favorites-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .favorites-grid { grid-template-columns: 1fr; } }
